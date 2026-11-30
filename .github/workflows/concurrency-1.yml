@@ -30,8 +30,7 @@ jobs:
                 chmod +x script.sh
                 ./script.
                 sleep 7
-                
-                
+                       
 
     deploy:
         needs: build
