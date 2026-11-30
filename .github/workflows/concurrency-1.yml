@@ -13,7 +13,6 @@ name: concurrency
 
 on: push
 
-
 jobs:
     build:
         concurrency:
