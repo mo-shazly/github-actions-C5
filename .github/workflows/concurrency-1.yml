@@ -16,9 +16,9 @@ name: concurrency
 on: push
 
 concurrency:
-         group: deploy-${{ github.ref }}
+         group: depoly
          cancel-in-progress: true
-         
+
 jobs:
     build:
         
@@ -33,9 +33,6 @@ jobs:
                 ./script.sh
                 sleep 7                 
     deploy:
-
-        
-    
         runs-on: ubuntu-latest
         steps:
             - name: print msg
