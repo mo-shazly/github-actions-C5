@@ -50,6 +50,10 @@ jobs:
       needs: build
       runs-on: ubuntu-latest
       steps:
+
+            - name: install npm
+              run: npm install
+              
             - name: Checkout
               uses: actions/checkout@v7.0.1
 
