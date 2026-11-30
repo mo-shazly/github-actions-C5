@@ -15,7 +15,11 @@ on: push
 
 
 jobs:
-    first-job:
+    build:
+        concurrency:
+         group: deploy-${{ github.ref }}
+         cancel-in-progress: true
+
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
@@ -29,8 +33,8 @@ jobs:
                 
                 
 
-    sec-job:
-      
+    deploy:
+        needs: build
         runs-on: ubuntu-latest
         steps:
             - name: print msg
