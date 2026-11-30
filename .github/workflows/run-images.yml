@@ -9,7 +9,7 @@ jobs:
                 os: [ubuntu-latest, windows-latest]
                 images: [hello-world, alpine]
                 exclude:
-                    - images: apline
+                    - images: alpine
                       os: windows-latest
 
 
