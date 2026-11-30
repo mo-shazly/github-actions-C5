@@ -5,6 +5,7 @@ on: push
 jobs:
     run-images:
         strategy:
+            max-paraller: 3
             matrix:
                 os: [ubuntu-latest, windows-latest]
                 images: [hello-world, alpine]
