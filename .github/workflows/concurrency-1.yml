@@ -15,6 +15,9 @@ name: concurrency
 
 on: push
 
+concurrency:
+         group: deploy-${{ github.ref }}
+         cancel-in-progress: true
 jobs:
     build:
         
@@ -30,9 +33,7 @@ jobs:
                 sleep 7                 
     deploy:
 
-        concurrency:
-         group: deploy-${{ github.ref }}
-         cancel-in-progress: true
+        
     
         runs-on: ubuntu-latest
         steps:
