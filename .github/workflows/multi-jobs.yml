@@ -1,3 +1,7 @@
+#frontend
+#backend
+#security
+
 name: multi jobs
 
 on: push
@@ -13,10 +17,12 @@ jobs:
               run: |
                 chmod +x script.sh
                 ./script.sh
+                
 
     sec-job:
-        needs: first-job
+   
         runs-on: ubuntu-latest
         steps:
             - name: print msg
               run: echo "hello from sec job"
+
