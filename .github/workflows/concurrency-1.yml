@@ -2,7 +2,14 @@
 #backend
 #security
 
-name: multi jobs
+#dev push 1
+#de push 2
+#dev push 3
+#dev 4
+#build test deploy
+
+
+name: concurrency
 
 on: push
 
@@ -19,6 +26,7 @@ jobs:
                 chmod +x script.sh
                 ./script.
                 sleep 7
+                hsg
                 
 
     sec-job:
