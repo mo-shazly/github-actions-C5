@@ -8,6 +8,8 @@
 #dev 4
 #build test deploy
 
+#commit A > depoly v1, 
+#commit B > deploy v2
 
 name: concurrency
 
@@ -15,10 +17,7 @@ on: push
 
 jobs:
     build:
-        concurrency:
-         group: deploy-${{ github.ref }}
-         cancel-in-progress: true
-
+        
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
@@ -33,6 +32,10 @@ jobs:
 
 
     deploy:
+        concurrency:
+         group: deploy-${{ github.ref }}
+         cancel-in-progress: true
+    
         needs: build
         runs-on: ubuntu-latest
         steps:
